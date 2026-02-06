@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"="width=device-width, initial-scale=1.0">
+    <title>ATA - Reunião Felipe & Murilo - 06/02/2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        .header .meta {
+            opacity: 0.9;
+            font-size: 16px;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 24px;
+            color: #667eea;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid #667eea;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .summary-box {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 12px;
+            border-left: 5px solid #667eea;
+            margin-bottom: 30px;
+        }
+
+        .summary-box p {
+            line-height: 1.8;
+            color: #2c3e50;
+        }
+
+        .decisions-grid {
+            display: grid;
+            gap: 20px;
+        }
+
+        .decision-card {
+            background: white;
+            border: 2px solid #e1e8ed;
+            border-radius: 12px;
+            padding: 25px;
+            transition: all 0.3s;
+        }
+
+        .decision-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .decision-card h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .decision-card h4 {
+            color: #667eea;
+            margin: 20px 0 10px;
+            font-size: 16px;
+        }
+
+        .decision-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .decision-card li {
+            padding: 8px 0;
+            padding-left: 25px;
+            position: relative;
+            line-height: 1.6;
+        }
+
+        .decision-card li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #27ae60;
+            font-weight: bold;
+        }
+
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-right: 8px;
+        }
+
+        .badge-success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .badge-warning {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .badge-info {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        th {
+            background: #667eea;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #e1e8ed;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 40px;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 30px;
+        }
+
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            left: -33px;
+            top: 8px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #667eea;
+            border: 3px solid white;
+            box-shadow: 0 0 0 2px #667eea;
+        }
+
+        .timeline-item:after {
+            content: '';
+            position: absolute;
+            left: -28px;
+            top: 20px;
+            width: 2px;
+            height: calc(100% - 10px);
+            background: #e1e8ed;
+        }
+
+        .timeline-item:last-child:after {
+            display: none;
+        }
+
+        .timeline-label {
+            font-weight: 600;
+            color: #667eea;
+            margin-bottom: 8px;
+        }
+
+        .code-block {
+            background: #2d2d2d;
+            color: #f8f8f2;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 14px;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+
+        .info-box {
+            background: #e7f3ff;
+            border-left: 5px solid #2196f3;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .warning-box {
+            background: #fff3e0;
+            border-left: 5px solid #ff9800;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .success-box {
+            background: #e8f5e9;
+            border-left: 5px solid #4caf50;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📋 ATA DE REUNIÃO</h1>
+            <div class="meta">
+                <strong>Dashboard Padrão Clientes IA</strong><br>
+                Felipe Zanoni & Murilo Campacho<br>
+                06 de Fevereiro de 2026 | ~50 minutos
+            </div>
+        </div>
+
+        <div class="content">
+            <!-- Resumo Executivo -->
+            <div class="section">
+                <h2 class="section-title">📌 Resumo Executivo</h2>
+                <div class="summary-box">
+                    <p>
+                        Reunião para definir <strong>processo padrão de implementação de chatbots IA</strong> para clientes do Murilo,
+                        incluindo especificações técnicas do dashboard, fluxo de onboarding, prazos, valores e requisitos mínimos.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Decisões Tomadas -->
+            <div class="section">
+                <h2 class="section-title">🎯 Decisões Tomadas</h2>
+
+                <div class="decisions-grid">
+                    <!-- Decisão 1 -->
+                    <div class="decision-card">
+                        <h3>1. Formato do Dashboard Padrão</h3>
+
+                        <h4>Funcionalidades obrigatórias:</h4>
+                        <ul>
+                            <li>Pausar/Ativar atendimento da IA</li>
+                            <li>Assumir conversa (transferir para humano)</li>
+                            <li>Histórico completo de conversas</li>
+                            <li>Acompanhamento de custos (OpenAI API)</li>
+                            <li>Status WhatsApp (QR Code quando desconectar)</li>
+                            <li>Ver leads transferidos + motivo</li>
+                            <li>Métricas básicas (atendimentos, transferências)</li>
+                            <li>Configuração de horários de funcionamento</li>
+                        </ul>
+
+                        <div class="info-box">
+                            <strong>Menu:</strong> Menu lateral (Felipe recomendou como melhor opção)<br>
+                            <strong>Ação:</strong> Murilo pediu para adaptar dashboard Sofia para esse padrão
+                        </div>
+                    </div>
+
+                    <!-- Decisão 2 -->
+                    <div class="decision-card">
+                        <h3>2. Escopo Padrão de Atendimento</h3>
+
+                        <h4>O que vai ser o "básico" (R$ 1.000 + R$ 497/mês):</h4>
+                        <ul>
+                            <li>Triagem inicial</li>
+                            <li>Qualificação de lead</li>
+                            <li>Entender interesse</li>
+                            <li><strong>Passar para humano quando:</strong> Lead qualificado, Cliente já existente retornando, Agendamento necessário</li>
+                        </ul>
+
+                        <div class="warning-box">
+                            <strong>⚠️ O que NÃO entra no básico (precisa vender separado):</strong><br>
+                            • Movimentação automática no CRM (funil)<br>
+                            • Fluxos complexos (ex: verificar se já é paciente)<br>
+                            • Integrações avançadas
+                        </div>
+
+                        <div class="success-box">
+                            <strong>Estratégia Murilo:</strong><br>
+                            Vender básico bem feito → Identificar necessidades durante uso → Fazer upgrade depois
+                        </div>
+                    </div>
+
+                    <!-- Decisão 3 -->
+                    <div class="decision-card">
+                        <h3>3. Valores e Modelo Comercial</h3>
+
+                        <table>
+                            <tr>
+                                <th>Item</th>
+                                <th>Valor</th>
+                                <th>Observação</th>
+                            </tr>
+                            <tr>
+                                <td><strong>Implementação</strong></td>
+                                <td><span class="highlight">R$ 1.000</span></td>
+                                <td>Casos simples - padrão definido</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Mensalidade</strong></td>
+                                <td><span class="highlight">R$ 497/mês</span></td>
+                                <td>Mínimo do Felipe</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Exceção (Dr. Jean)</strong></td>
+                                <td><span class="highlight">R$ 300/mês</span></td>
+                                <td>Já aprovado pontualmente</td>
+                            </tr>
+                        </table>
+
+                        <div class="info-box">
+                            <strong>Forma de pagamento Felipe:</strong><br>
+                            • Implantação: No primeiro mês<br>
+                            • Mensalidade: A partir do segundo mês<br>
+                            • Murilo paga Felipe mesmo se cliente atrasar
+                        </div>
+                    </div>
+
+                    <!-- Decisão 4 -->
+                    <div class="decision-card">
+                        <h3>4. Processo de Implementação</h3>
+
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-label">1. Informações OpenAI</div>
+                                <ul style="list-style: none; padding-left: 0;">
+                                    <li>• Criar conta em platform.openai.com</li>
+                                    <li>• Adicionar Billing (cartão)</li>
+                                    <li>• Criar projeto</li>
+                                    <li>• Gerar API Key (Project API Keys)</li>
+                                    <li>• Configurar limites (R$ 300 recomendado)</li>
+                                </ul>
+                            </div>
+
+                            <div class="timeline-item">
+                                <div class="timeline-label">2. Informações Z-API</div>
+                                <ul style="list-style: none; padding-left: 0;">
+                                    <li>• Criar instância (já gera ID e Token)</li>
+                                    <li>• Configurar Token de Segurança da Conta</li>
+                                    <li>• <strong>NÃO pagar ainda</strong> - só após testes</li>
+                                </ul>
+                            </div>
+
+                            <div class="timeline-item">
+                                <div class="timeline-label">3. Base de Conhecimento</div>
+                                <ul style="list-style: none; padding-left: 0;">
+                                    <li>• Documento completo sobre a empresa</li>
+                                    <li>• Produtos/serviços detalhados</li>
+                                    <li>• Horários de funcionamento</li>
+                                    <li>• Procedimentos específicos</li>
+                                    <li>• <strong>Quanto mais informação, melhor!</strong></li>
+                                </ul>
+                            </div>
+
+                            <div class="timeline-item">
+                                <div class="timeline-label">4. Implementação (10-15 dias)</div>
+                                <ul style="list-style: none; padding-left: 0;">
+                                    <li>• Felipe cria painel + IA</li>
+                                    <li>• Envia link para cliente</li>
+                                </ul>
+                            </div>
+
+                            <div class="timeline-item">
+                                <div class="timeline-label">5. Testes (7 dias)</div>
+                                <ul style="list-style: none; padding-left: 0;">
+                                    <li>• Cliente testa tudo</li>
+                                    <li>• Envia feedback de uma vez</li>
+                                </ul>
+                            </div>
+
+                            <div class="timeline-item">
+                                <div class="timeline-label">6. Ajustes (até 7 dias)</div>
+                                <ul style="list-style: none; padding-left: 0;">
+                                    <li>• Felipe implementa alterações</li>
+                                    <li>• Sistema pronto para produção!</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="warning-box">
+                            <strong>⏱️ Total: ~24-30 dias (1 mês aproximadamente)</strong>
+                        </div>
+                    </div>
+
+                    <!-- Decisão 5 -->
+                    <div class="decision-card">
+                        <h3>5. Integrações e Webhooks</h3>
+
+                        <div class="code-block">
+Webhook criado pelo Felipe:
+http://212.85.23.66:[PORTA]/webhook/[cliente]_zapi
+
+Murilo/cliente configura no N8N
+Felipe NÃO configura webhook direto na Z-API
+                        </div>
+
+                        <h4>Integração CRM:</h4>
+                        <ul>
+                            <li>Webhook do CRM → Pausa IA quando lead muda de etapa</li>
+                            <li>Exemplo: Lead saiu de "Contato Inicial" → IA para de responder</li>
+                            <li>Configuração: Cliente fornece webhook do CRM</li>
+                        </ul>
+                    </div>
+
+                    <!-- Decisão 6 -->
+                    <div class="decision-card">
+                        <h3>6. Suporte e Comunicação</h3>
+
+                        <div class="info-box">
+                            <strong>Números suporte:</strong><br>
+                            • Agência Café Online Contato (suporte)<br>
+                            • Natã (equipe Felipe)
+                        </div>
+
+                        <div class="success-box">
+                            <strong>🚀 Plataforma de suporte (em desenvolvimento):</strong><br>
+                            • Felipe está criando painel de solicitações<br>
+                            • Cliente abre chamado direto no painel dele<br>
+                            • Sai do WhatsApp → entra em fila organizada<br>
+                            • Vai estar pronto "nos próximos dias"
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ações Definidas -->
+            <div class="section">
+                <h2 class="section-title">📊 Ações Definidas</h2>
+
+                <h3 style="color: #667eea; margin: 30px 0 15px;">Felipe Zanoni:</h3>
+                <table>
+                    <tr>
+                        <th>#</th>
+                        <th>Ação</th>
+                        <th>Prazo</th>
+                        <th>Status</th>
+                    </tr>
+                    <tr>
+                        <td>1</td>
+                        <td>Adaptar dashboard Sofia para modelo padrão (menu lateral)</td>
+                        <td>-</td>
+                        <td><span class="badge badge-warning">⏳ Pendente</span></td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Finalizar plataforma de suporte (abrir chamados)</td>
+                        <td>Próximos dias</td>
+                        <td><span class="badge badge-info">🔄 Em desenvolvimento</span></td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>Enviar exemplo de documento/formulário de base conhecimento</td>
+                        <td>-</td>
+                        <td><span class="badge badge-warning">⏳ Pendente</span></td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>Implementar Dr. Jean (primeiro cliente novo padrão)</td>
+                        <td>10-15 dias após receber dados</td>
+                        <td><span class="badge badge-warning">⏳ Aguardando dados</span></td>
+                    </tr>
+                </table>
+
+                <h3 style="color: #667eea; margin: 30px 0 15px;">Murilo Campacho:</h3>
+                <table>
+                    <tr>
+                        <th>#</th>
+                        <th>Ação</th>
+                        <th>Prazo</th>
+                        <th>Status</th>
+                    </tr>
+                    <tr>
+                        <td>1</td>
+                        <td>Criar Drive compartilhado para organizar clientes</td>
+                        <td>ASAP</td>
+                        <td><span class="badge badge-warning">⏳ Pendente</span></td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Estruturar pastas por cliente no Drive</td>
+                        <td>-</td>
+                        <td><span class="badge badge-warning">⏳ Pendente</span></td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>Orientar Gabi sobre processo de coleta de informações</td>
+                        <td>-</td>
+                        <td><span class="badge badge-warning">⏳ Pendente</span></td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>Definir se vai criar contas OpenAI ou pedir para clientes</td>
+                        <td>-</td>
+                        <td><span class="badge badge-warning">⏳ Pendente</span></td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>Iniciar processo Dr. Jean (tira do grupo segunda-feira)</td>
+                        <td>Segunda-feira</td>
+                        <td><span class="badge badge-warning">⏳ Pendente</span></td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- Insights -->
+            <div class="section">
+                <h2 class="section-title">💡 Insights e Observações</h2>
+
+                <div class="decision-card">
+                    <h4>Sobre complexidade:</h4>
+                    <p>Murilo quer vender SIMPLES e fazer upgrade depois. Não quer vender funcionalidades que ele não entrega.
+                    Estratégia: Resolver problema pontual (atendimento) → identificar oportunidades → vender personalização.</p>
+                </div>
+
+                <div class="decision-card">
+                    <h4>Sobre precificação:</h4>
+                    <p>Felipe reforçou: Abaixo de R$ 497/mês não compensa (muito trabalho). Exceções pontuais negociadas caso a caso.
+                    Valor de R$ 1.000 implementação é para o BÁSICO definido.</p>
+                </div>
+
+                <div class="decision-card">
+                    <h4>Sobre atendimento fora de horário:</h4>
+                    <p>Murilo vai vender com foco em <strong>horário comercial OFF + finais de semana</strong>.
+                    Evita IA "atrapalhar" secretária durante expediente. Clientes médicos/clínicas: Secretária pode ficar "enciumada" se IA atender muito.</p>
+                </div>
+
+                <div class="decision-card">
+                    <h4>Sobre histórico do Felipe:</h4>
+                    <ul>
+                        <li>Blog com 300 artigos gerados por IA</li>
+                        <li>13 mil impressões em 1 mês</li>
+                        <li>SEO funcionando (posição média 9.6)</li>
+                        <li>Prova que conteúdo gerado por IA ranqueia</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Projeto Adicional -->
+            <div class="section">
+                <h2 class="section-title">🎯 Projeto Adicional Discutido</h2>
+
+                <div class="decision-card">
+                    <h3>Portal de Notícias para Idosos (Longe Via)</h3>
+                    <p><em>Sociedade com Lontra</em></p>
+
+                    <h4>Requisitos:</h4>
+                    <ul>
+                        <li>Portal estilo Globo/Terra (mas mais simples)</li>
+                        <li>Pilares: Política, Espiritualidade, Saúde, etc.</li>
+                        <li>Conteúdo 100% gerado por IA</li>
+                        <li>Painel de gestão de artigos (criar, agendar, publicar)</li>
+                        <li>Notificação WhatsApp quando publicar</li>
+                        <li>Sistema de preferências (usuário escolhe temas)</li>
+                    </ul>
+
+                    <div class="info-box">
+                        <strong>Próximos passos:</strong><br>
+                        • Felipe vai enviar orçamento + prazo<br>
+                        • Murilo vai apresentar para sócia (Lontra)
+                    </div>
+                </div>
+            </div>
+
+            <!-- Checklist -->
+            <div class="section">
+                <h2 class="section-title">✅ Checklist Informações Cliente</h2>
+
+                <div class="decision-card">
+                    <h4>Para Murilo criar/orientar Gabi:</h4>
+                    <ul>
+                        <li>Criar conta OpenAI (platform.openai.com)</li>
+                        <li>Adicionar Billing (cartão)</li>
+                        <li>Configurar limite de gastos ($200-300 recomendado)</li>
+                        <li>Criar projeto no OpenAI</li>
+                        <li>Gerar API Key (salvar - só aparece 1x)</li>
+                        <li>Criar instância Z-API</li>
+                        <li>Pegar ID e Token da instância</li>
+                        <li>Configurar Token de Segurança da Conta Z-API (SMS)</li>
+                        <li>Documento completo sobre empresa</li>
+                        <li>Lista detalhada produtos/serviços</li>
+                        <li>Horários de funcionamento</li>
+                        <li>Procedimentos específicos</li>
+                        <li>Materiais adicionais (PDFs, documentos, etc)</li>
+                        <li>Webhook CRM (se tiver CRM)</li>
+                        <li>Número WhatsApp para testes/produção</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <div style="text-align: center; padding: 40px 0; border-top: 2px solid #e1e8ed; margin-top: 40px;">
+                <p style="color: #7f8c8d; font-size: 14px;">
+                    <strong>Próxima reunião:</strong> A definir (vão marcar para falar sobre feira)<br>
+                    <strong>Ata elaborada por:</strong> Claude (Felipe Zanoni)<br>
+                    <strong>Data de criação:</strong> 06/02/2026
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
